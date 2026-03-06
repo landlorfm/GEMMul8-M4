@@ -1,0 +1,2 @@
+/usr/bin/ar qc liboz2_cpu.a CMakeFiles/oz2_cpu.dir/src/cpu/cpu_dgemm_baseline.cpp.o CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_fast.cpp.o CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_accu.cpp.o CMakeFiles/oz2_cpu.dir/src/cpu/cpu_conv32i_2_8i.cpp.o CMakeFiles/oz2_cpu.dir/src/cpu/cpu_inverse_scaling.cpp.o CMakeFiles/oz2_cpu.dir/src/cpu/cpu_gemm_os2_origin.cpp.o
+/usr/bin/ranlib liboz2_cpu.a

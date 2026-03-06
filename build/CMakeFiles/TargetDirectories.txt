@@ -1,0 +1,5 @@
+/Users/duxy/workspace/GEMMul8-M4/build/CMakeFiles/oz2_cpu.dir
+/Users/duxy/workspace/GEMMul8-M4/build/CMakeFiles/test_correctness.dir
+/Users/duxy/workspace/GEMMul8-M4/build/CMakeFiles/test.dir
+/Users/duxy/workspace/GEMMul8-M4/build/CMakeFiles/edit_cache.dir
+/Users/duxy/workspace/GEMMul8-M4/build/CMakeFiles/rebuild_cache.dir
