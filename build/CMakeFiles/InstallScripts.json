@@ -1,7 +1,9 @@
 {
 	"InstallScripts" : 
 	[
-		"/Users/duxy/workspace/GEMMul8-M4/build/cmake_install.cmake"
+		"/Users/duxy/workspace/GEMMul8-M4/build/cmake_install.cmake",
+		"/Users/duxy/workspace/GEMMul8-M4/build/src/cmake_install.cmake",
+		"/Users/duxy/workspace/GEMMul8-M4/build/tests/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

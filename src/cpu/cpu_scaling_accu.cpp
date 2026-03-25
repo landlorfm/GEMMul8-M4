@@ -6,10 +6,10 @@
 #include <cfenv>
 #include <iostream> // debug
 
-#include "../common/table.hpp"
-#include "../common/ozaki_traits.hpp"
-#include "../common/ozaki_math.hpp"
-#include "cpu_scaling_fast.hpp"
+#include "../../include/common/table.hpp"
+#include "../../include/common/ozaki_traits.hpp"
+#include "../../include/common/ozaki_math.hpp"
+#include "../../include/cpu/cpu_scaling_fast.hpp"
 
 
 namespace oz2 {

@@ -13,13 +13,13 @@
 
 #include<iostream> // debug
 
-#include "../common/table.hpp"
-#include "../common/ozaki_traits.hpp"
+#include "../../include/common/table.hpp"
+#include "../../include/common/ozaki_traits.hpp"
 
-#include "cpu_scaling_fast.hpp"
-#include "cpu_scaling_accu.hpp"
-#include "cpu_conv32i_2_8i.hpp"
-#include "cpu_inverse_scaling.hpp"
+#include "../../include/cpu/cpu_scaling_fast.hpp"
+#include "../../include/cpu/cpu_scaling_accu.hpp"
+#include "../../include/cpu/cpu_conv32i_2_8i.hpp"
+#include "../../include/cpu/cpu_inverse_scaling.hpp"
 
 
 // extern "C" void sme_int8_gemm_adaptive(const int8_t* A, const int8_t* B, int32_t* C, int m, int k, int n);

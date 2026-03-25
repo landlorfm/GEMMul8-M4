@@ -4,56 +4,10 @@
 #include <cstring>
 #include <algorithm>
 
-#include "../common/table.hpp"
+#include "../../include/common/table.hpp"
 
 namespace oz2 {
 namespace cpu {
-
-// /**
-//  * @brief
-//  *   Convert INT32 GEMM result to INT8 residue for one modulus.
-//  *
-//  *   Semantics:
-//  *     C8i[j] = C32i[j] mod p[mod_idx]
-//  *     where result is in [-128, 127] and mathematically exact.
-//  *
-//  *   This is the CPU reference of conv_32i_2_8i_real.
-//  */
-// void conv32i_2_8i_cpu(
-//     size_t mod_idx,
-//     size_t sizeC,
-//     const int32_t* C32i,
-//     int8_t* C8i
-// ) {
-//     // mod_idx == 0 is reserved for mod 256
-//     if (mod_idx == 0) {
-//         for (size_t i = 0; i < sizeC; ++i) {
-//             // Equivalent to mod 256, keep lower 8 bits
-//             // C++ cast preserves two's complement
-//             C8i[i] = static_cast<int8_t>(C32i[i]);
-//         }
-//         return;
-//     }
-
-//     // Other moduli: use table
-//     const int32_t p = static_cast<int32_t>(
-//         oz2::table::moduli_i[mod_idx - 1].x
-//     );
-
-//     for (size_t i = 0; i < sizeC; ++i) {
-//         int32_t v = C32i[i];
-
-//         // Exact mathematical mod
-//         int32_t r = v % p;
-//         if (r < 0) r += p;
-
-//         // Map to signed 8-bit range
-//         // CUDA version guarantees |r| < 128
-//         if (r > 127) r -= p;
-
-//         C8i[i] = static_cast<int8_t>(r);
-//     }
-// }
 
 
 //------------------------------
@@ -92,7 +46,7 @@ void conv32i_2_8i_cpu(
         }
     } else {
         // 情况2：通用模数
-        // 假设table::MODULI_I数组已定义
+        // table::MODULI_I数组已定义
         const int32_t p = table::moduli_i[i - 1].x;    // 模数p
         const int32_t invp = table::moduli_i[i - 1].y; // 逆元invp
         
@@ -147,6 +101,47 @@ void conv32i_2_8i_cpu(
         }
     }
 }
+
+
+// ----------------------------------------------------------
+
+// =============================================================================
+// Tile 专用版：将 C32i 结果转换回 C8i 平面
+// =============================================================================
+void conv32i_2_8i_cpu_tile(
+    size_t moduli_idx,
+    size_t num_elements,
+    const int32_t* src32,
+    int8_t* dst8
+) {
+    if (moduli_idx == 0) {
+        // 模 256：直接截断。使用编译器向量化。
+        #pragma clang loop vectorize(enable)
+        for (size_t i = 0; i < num_elements; ++i) {
+            dst8[i] = static_cast<int8_t>(src32[i]);
+        }
+    } else {
+        // 通用模数：使用 Barrett-like 约减
+        const int32_t p = table::moduli_i[moduli_idx - 1].x;
+        const int32_t invp = table::moduli_i[moduli_idx - 1].y;
+
+        #pragma clang loop vectorize(enable)
+        for (size_t i = 0; i < num_elements; ++i) {
+            int32_t v = src32[i];
+            
+            // 约减核心逻辑
+            v -= mulhi_emulated(v, invp) * p;
+            
+            // 边界调整（确保结果在 int8 范围内）
+            if (v > 127) v -= p;
+            if (v < -128) v += p;
+            
+            dst8[i] = static_cast<int8_t>(v);
+        }
+    }
+}
+
+
 
 
 } // namespace cpu

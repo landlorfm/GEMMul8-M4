@@ -6,9 +6,9 @@
 #include <bit>
 #include <iostream> // debug
 
-#include "../common/table.hpp"
-#include "../common/ozaki_traits.hpp"
-#include "../common/ozaki_math.hpp"
+#include "../../include/common/table.hpp"
+#include "../../include/common/ozaki_traits.hpp"
+#include "../../include/common/ozaki_math.hpp"
 
 namespace oz2 {
 namespace cpu {
@@ -45,27 +45,6 @@ int16_t compute_sft_fp64_exact(
 }
 
 
-// // ============================================================================
-// // compute_sftA_cpu: 按行计算 sft（对应 compute_sftA_kernel）
-// // ============================================================================
-// static void compute_sftA_cpu(
-//     size_t m,
-//     size_t k,
-//     const double* A,
-//     size_t lda,
-//     int16_t* sftA,
-//     float log2P
-// ) {
-//     for (size_t row = 0; row < m; ++row) {
-//         const double* row_ptr = A + row * lda;
-//         auto stats = compute_row_stats(k, row_ptr, lda);
-        
-//         int16_t sft = compute_sft_fp64_exact(stats.amax, stats.vecnrm, log2P);
-//         sftA[row] = -sft;  // 注意：CUDA 存储的是 -sft
-//         std::cout << sft << '\n'; // debug
-//     }
-// }
-
 // ============================================================================
 // compute_sftB_cpu: 按列计算 sft（对应 scalingB_kernel 中的计算）
 // ============================================================================
@@ -89,58 +68,6 @@ static void compute_sftB_cpu(
     }
     // std::cout << '\n';
 }
-
-// // ============================================================================
-// // scalingA_cpu: 转置并缩放（m×k → k×m），行主序版本
-// // 输入A: m×k矩阵，行主序存储
-// // 输出A8i: k×m矩阵，行主序存储（转置后）
-// // ============================================================================
-
-// static void scalingA_cpu(
-//     size_t m,
-//     size_t k,
-//     size_t num_moduli,
-//     const double* A,
-//     size_t lda,
-//     int8_t* A8i,
-//     size_t lda8i,
-//     size_t incA8i,
-//     const int16_t* sftA
-// ) {
-//     // 行主序：外层循环遍历输出矩阵的行（k）
-//     for (size_t row_out = 0; row_out < k; ++row_out) {
-//         // 内层循环遍历输出矩阵的列（m）
-//         for (size_t col_out = 0; col_out < m; ++col_out) {
-//             // 转置：输出矩阵的(row_out, col_out)对应输入矩阵的(col_out, row_out)
-//             // 输入矩阵行主序：A[input_row * lda + input_col]
-//             const double v = A[col_out * lda + row_out];
-            
-//             // 使用对应行的缩放因子（按行缩放）
-//             const int16_t sft = -sftA[col_out];  // 注意：col_out对应原矩阵的行索引
-            
-//             //const int64_t q = static_cast<int64_t>(std::scalbn(v, sft));
-//             double q = double2int_fp(v, sft);
-            
-//             // 输出矩阵行主序：A8i[row_out * lda8i + col_out]
-//             int8_t* out = A8i + row_out * lda8i + col_out;
-            
-//             // mod 256
-//             //out[0] = static_cast<int8_t>(q);
-//             out[0] = mod_8i_256(q);
-            
-//             // 其他模数
-//             for (size_t j = 1; j < num_moduli; ++j) {
-//                 auto val = table::readtab(j - 1);
-//                 int8_t r = mod_8i(q, val);
-//                 out[j * incA8i] = r;
-                
-//                 // if(r < 0){ // debug
-//                 //     std::cout << "r = " << r << '\n';
-//                 // }
-//             }
-//         }
-//     }
-// }
 
 // ============================================================================
 // scalingB_cpu: 转置并按列缩放（k×n → n×k）
@@ -198,69 +125,6 @@ void scalingB_cpu(
         }
     }
 }
-
-// // ============================================================================
-// // scalingB_no_transpose_cpu: 保持维度不变（对应 CUDA 的 scalingB_kernel）
-// // 行主序版本：按列计算sft，按列缩放，不转置存入输出矩阵
-// // ============================================================================
-// static void scalingB_no_transpose_cpu(
-//     size_t k,           // 行数
-//     size_t m,           // 列数
-//     size_t num_moduli,
-//     const double* A,    // 输入矩阵，行主序存储
-//     size_t lda,         // 输入矩阵的列数（行主序）
-//     int8_t* A8i,        // 输出矩阵，行主序存储
-//     size_t lda8i,       // 输出矩阵的列数（行主序）
-//     size_t incA8i,      // 模数之间的偏移量
-//     int16_t* sftA,      // 每列的缩放因子
-//     float log2P
-// ) {
-//     // 每列独立处理
-//     for (size_t col = 0; col < m; ++col) {
-//         // 在行主序中，一列元素不是连续的，需要跨行访问
-//         // 第col列的第row行元素位于 A[row * lda + col]
-        
-//         // 计算该列的 amax 和 vecnrm
-//         auto stats = compute_col_stats(k, A + col, lda); // 列指针和列数
-        
-//         int16_t sft = compute_sft_fp64_exact(stats.amax, stats.vecnrm, log2P);
-//         sftA[col] = -sft;
-//         std::cout << sft << '\n'; // debug
-        
-//         // 缩放并存储，保持维度不变
-//         // 输出矩阵同样是行主序，所以第col列第row行元素位于 A8i[row * lda8i + col]
-//         for (size_t row = 0; row < k; ++row) {
-//             // 输入矩阵行主序访问
-//             const double v = A[row * lda + col];
-            
-//             //const int64_t q = static_cast<int64_t>(std::scalbn(v, sft));
-//             double q = double2int_fp(v, sft);
-            
-//             // 输出矩阵行主序访问
-//             int8_t* out = A8i + row * lda8i + col;
-            
-//             // mod 256
-//             //out[0] = static_cast<int8_t>(q);
-//             out[0] = mod_8i_256(q);
-            
-//             // 其他模数
-//             for (size_t j = 1; j < num_moduli; ++j) {
-//                 // const int p = table::moduli_i[j - 1].x;
-//                 // int r = static_cast<int>(q % p);
-//                 // if (r < 0) r += p;
-//                 // out[j * incA8i] = static_cast<int8_t>(r);
-
-//                 auto val = table::readtab(j - 1);
-//                 int8_t r = mod_8i(q, val);
-//                 out[j * incA8i] = r;
-                
-//                 // if(r < 0){ // debug
-//                 //     std::cout << "r = " << r << '\n';
-//                 // }
-//             }
-//         }
-//     }
-// }
 
 
 // ============================================================================
@@ -435,3 +299,146 @@ void scaling_fast_fp64(
 } // namespace fast
 } // namespace cpu
 } // namespace oz2
+
+
+
+
+// // ============================================================================
+// // compute_sftA_cpu: 按行计算 sft（对应 compute_sftA_kernel）
+// // ============================================================================
+// static void compute_sftA_cpu(
+//     size_t m,
+//     size_t k,
+//     const double* A,
+//     size_t lda,
+//     int16_t* sftA,
+//     float log2P
+// ) {
+//     for (size_t row = 0; row < m; ++row) {
+//         const double* row_ptr = A + row * lda;
+//         auto stats = compute_row_stats(k, row_ptr, lda);
+        
+//         int16_t sft = compute_sft_fp64_exact(stats.amax, stats.vecnrm, log2P);
+//         sftA[row] = -sft;  // 注意：CUDA 存储的是 -sft
+//         std::cout << sft << '\n'; // debug
+//     }
+// }
+
+
+
+// // ============================================================================
+// // scalingA_cpu: 转置并缩放（m×k → k×m），行主序版本
+// // 输入A: m×k矩阵，行主序存储
+// // 输出A8i: k×m矩阵，行主序存储（转置后）
+// // ============================================================================
+
+// static void scalingA_cpu(
+//     size_t m,
+//     size_t k,
+//     size_t num_moduli,
+//     const double* A,
+//     size_t lda,
+//     int8_t* A8i,
+//     size_t lda8i,
+//     size_t incA8i,
+//     const int16_t* sftA
+// ) {
+//     // 行主序：外层循环遍历输出矩阵的行（k）
+//     for (size_t row_out = 0; row_out < k; ++row_out) {
+//         // 内层循环遍历输出矩阵的列（m）
+//         for (size_t col_out = 0; col_out < m; ++col_out) {
+//             // 转置：输出矩阵的(row_out, col_out)对应输入矩阵的(col_out, row_out)
+//             // 输入矩阵行主序：A[input_row * lda + input_col]
+//             const double v = A[col_out * lda + row_out];
+            
+//             // 使用对应行的缩放因子（按行缩放）
+//             const int16_t sft = -sftA[col_out];  // 注意：col_out对应原矩阵的行索引
+            
+//             //const int64_t q = static_cast<int64_t>(std::scalbn(v, sft));
+//             double q = double2int_fp(v, sft);
+            
+//             // 输出矩阵行主序：A8i[row_out * lda8i + col_out]
+//             int8_t* out = A8i + row_out * lda8i + col_out;
+            
+//             // mod 256
+//             //out[0] = static_cast<int8_t>(q);
+//             out[0] = mod_8i_256(q);
+            
+//             // 其他模数
+//             for (size_t j = 1; j < num_moduli; ++j) {
+//                 auto val = table::readtab(j - 1);
+//                 int8_t r = mod_8i(q, val);
+//                 out[j * incA8i] = r;
+                
+//                 // if(r < 0){ // debug
+//                 //     std::cout << "r = " << r << '\n';
+//                 // }
+//             }
+//         }
+//     }
+// }
+
+
+// // ============================================================================
+// // scalingB_no_transpose_cpu: 保持维度不变（对应 CUDA 的 scalingB_kernel）
+// // 行主序版本：按列计算sft，按列缩放，不转置存入输出矩阵
+// // ============================================================================
+// static void scalingB_no_transpose_cpu(
+//     size_t k,           // 行数
+//     size_t m,           // 列数
+//     size_t num_moduli,
+//     const double* A,    // 输入矩阵，行主序存储
+//     size_t lda,         // 输入矩阵的列数（行主序）
+//     int8_t* A8i,        // 输出矩阵，行主序存储
+//     size_t lda8i,       // 输出矩阵的列数（行主序）
+//     size_t incA8i,      // 模数之间的偏移量
+//     int16_t* sftA,      // 每列的缩放因子
+//     float log2P
+// ) {
+//     // 每列独立处理
+//     for (size_t col = 0; col < m; ++col) {
+//         // 在行主序中，一列元素不是连续的，需要跨行访问
+//         // 第col列的第row行元素位于 A[row * lda + col]
+        
+//         // 计算该列的 amax 和 vecnrm
+//         auto stats = compute_col_stats(k, A + col, lda); // 列指针和列数
+        
+//         int16_t sft = compute_sft_fp64_exact(stats.amax, stats.vecnrm, log2P);
+//         sftA[col] = -sft;
+//         std::cout << sft << '\n'; // debug
+        
+//         // 缩放并存储，保持维度不变
+//         // 输出矩阵同样是行主序，所以第col列第row行元素位于 A8i[row * lda8i + col]
+//         for (size_t row = 0; row < k; ++row) {
+//             // 输入矩阵行主序访问
+//             const double v = A[row * lda + col];
+            
+//             //const int64_t q = static_cast<int64_t>(std::scalbn(v, sft));
+//             double q = double2int_fp(v, sft);
+            
+//             // 输出矩阵行主序访问
+//             int8_t* out = A8i + row * lda8i + col;
+            
+//             // mod 256
+//             //out[0] = static_cast<int8_t>(q);
+//             out[0] = mod_8i_256(q);
+            
+//             // 其他模数
+//             for (size_t j = 1; j < num_moduli; ++j) {
+//                 // const int p = table::moduli_i[j - 1].x;
+//                 // int r = static_cast<int>(q % p);
+//                 // if (r < 0) r += p;
+//                 // out[j * incA8i] = static_cast<int8_t>(r);
+
+//                 auto val = table::readtab(j - 1);
+//                 int8_t r = mod_8i(q, val);
+//                 out[j * incA8i] = r;
+                
+//                 // if(r < 0){ // debug
+//                 //     std::cout << "r = " << r << '\n';
+//                 // }
+//             }
+//         }
+//     }
+// }
+

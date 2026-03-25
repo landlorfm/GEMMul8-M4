@@ -9,8 +9,8 @@
 #include <cstdint>
 #include <iostream> // debug
 
-#include "../common/table.hpp"
-#include "../common/ozaki_traits.hpp"
+#include "../../include/common/table.hpp"
+#include "../../include/common/ozaki_traits.hpp"
 // #include "../common/ozaki_types.hpp"
 
 namespace oz2 {

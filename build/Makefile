@@ -65,16 +65,6 @@ CMAKE_BINARY_DIR = /Users/duxy/workspace/GEMMul8-M4/build
 #=============================================================================
 # Targets provided globally by CMake.
 
-# Special rule for the target test
-test:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
-	/opt/homebrew/bin/ctest $(ARGS)
-.PHONY : test
-
-# Special rule for the target test
-test/fast: test
-.PHONY : test/fast
-
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
@@ -127,198 +117,186 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named oz2_cpu
+# Target rules for targets named ozaki_cpu
 
 # Build rule for target.
-oz2_cpu: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 oz2_cpu
-.PHONY : oz2_cpu
+ozaki_cpu: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ozaki_cpu
+.PHONY : ozaki_cpu
 
 # fast build rule for target.
-oz2_cpu/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/build
-.PHONY : oz2_cpu/fast
+ozaki_cpu/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ozaki_cpu.dir/build.make src/CMakeFiles/ozaki_cpu.dir/build
+.PHONY : ozaki_cpu/fast
 
 #=============================================================================
-# Target rules for targets named test_correctness
+# Target rules for targets named test_scaling
 
 # Build rule for target.
-test_correctness: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_correctness
-.PHONY : test_correctness
+test_scaling: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_scaling
+.PHONY : test_scaling
 
 # fast build rule for target.
-test_correctness/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_correctness.dir/build.make CMakeFiles/test_correctness.dir/build
-.PHONY : test_correctness/fast
+test_scaling/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_scaling.dir/build.make tests/CMakeFiles/test_scaling.dir/build
+.PHONY : test_scaling/fast
 
-src/cpu/cpu_conv32i_2_8i.o: src/cpu/cpu_conv32i_2_8i.cpp.o
-.PHONY : src/cpu/cpu_conv32i_2_8i.o
+#=============================================================================
+# Target rules for targets named test_mod_arithmetic
 
-# target to build an object file
-src/cpu/cpu_conv32i_2_8i.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_conv32i_2_8i.cpp.o
-.PHONY : src/cpu/cpu_conv32i_2_8i.cpp.o
+# Build rule for target.
+test_mod_arithmetic: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_mod_arithmetic
+.PHONY : test_mod_arithmetic
 
-src/cpu/cpu_conv32i_2_8i.i: src/cpu/cpu_conv32i_2_8i.cpp.i
-.PHONY : src/cpu/cpu_conv32i_2_8i.i
+# fast build rule for target.
+test_mod_arithmetic/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_mod_arithmetic.dir/build.make tests/CMakeFiles/test_mod_arithmetic.dir/build
+.PHONY : test_mod_arithmetic/fast
 
-# target to preprocess a source file
-src/cpu/cpu_conv32i_2_8i.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_conv32i_2_8i.cpp.i
-.PHONY : src/cpu/cpu_conv32i_2_8i.cpp.i
+#=============================================================================
+# Target rules for targets named test_inverse_scaling
 
-src/cpu/cpu_conv32i_2_8i.s: src/cpu/cpu_conv32i_2_8i.cpp.s
-.PHONY : src/cpu/cpu_conv32i_2_8i.s
+# Build rule for target.
+test_inverse_scaling: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_inverse_scaling
+.PHONY : test_inverse_scaling
 
-# target to generate assembly for a file
-src/cpu/cpu_conv32i_2_8i.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_conv32i_2_8i.cpp.s
-.PHONY : src/cpu/cpu_conv32i_2_8i.cpp.s
+# fast build rule for target.
+test_inverse_scaling/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_inverse_scaling.dir/build.make tests/CMakeFiles/test_inverse_scaling.dir/build
+.PHONY : test_inverse_scaling/fast
 
-src/cpu/cpu_dgemm_baseline.o: src/cpu/cpu_dgemm_baseline.cpp.o
-.PHONY : src/cpu/cpu_dgemm_baseline.o
+#=============================================================================
+# Target rules for targets named test_sme_kernel_ver
 
-# target to build an object file
-src/cpu/cpu_dgemm_baseline.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_dgemm_baseline.cpp.o
-.PHONY : src/cpu/cpu_dgemm_baseline.cpp.o
+# Build rule for target.
+test_sme_kernel_ver: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_sme_kernel_ver
+.PHONY : test_sme_kernel_ver
 
-src/cpu/cpu_dgemm_baseline.i: src/cpu/cpu_dgemm_baseline.cpp.i
-.PHONY : src/cpu/cpu_dgemm_baseline.i
+# fast build rule for target.
+test_sme_kernel_ver/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_sme_kernel_ver.dir/build.make tests/CMakeFiles/test_sme_kernel_ver.dir/build
+.PHONY : test_sme_kernel_ver/fast
 
-# target to preprocess a source file
-src/cpu/cpu_dgemm_baseline.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_dgemm_baseline.cpp.i
-.PHONY : src/cpu/cpu_dgemm_baseline.cpp.i
+#=============================================================================
+# Target rules for targets named test_gemm_os2
 
-src/cpu/cpu_dgemm_baseline.s: src/cpu/cpu_dgemm_baseline.cpp.s
-.PHONY : src/cpu/cpu_dgemm_baseline.s
+# Build rule for target.
+test_gemm_os2: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_gemm_os2
+.PHONY : test_gemm_os2
 
-# target to generate assembly for a file
-src/cpu/cpu_dgemm_baseline.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_dgemm_baseline.cpp.s
-.PHONY : src/cpu/cpu_dgemm_baseline.cpp.s
+# fast build rule for target.
+test_gemm_os2/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_gemm_os2.dir/build.make tests/CMakeFiles/test_gemm_os2.dir/build
+.PHONY : test_gemm_os2/fast
 
-src/cpu/cpu_gemm_os2_origin.o: src/cpu/cpu_gemm_os2_origin.cpp.o
-.PHONY : src/cpu/cpu_gemm_os2_origin.o
+#=============================================================================
+# Target rules for targets named test_pipeline
 
-# target to build an object file
-src/cpu/cpu_gemm_os2_origin.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_gemm_os2_origin.cpp.o
-.PHONY : src/cpu/cpu_gemm_os2_origin.cpp.o
+# Build rule for target.
+test_pipeline: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_pipeline
+.PHONY : test_pipeline
 
-src/cpu/cpu_gemm_os2_origin.i: src/cpu/cpu_gemm_os2_origin.cpp.i
-.PHONY : src/cpu/cpu_gemm_os2_origin.i
+# fast build rule for target.
+test_pipeline/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pipeline.dir/build.make tests/CMakeFiles/test_pipeline.dir/build
+.PHONY : test_pipeline/fast
 
-# target to preprocess a source file
-src/cpu/cpu_gemm_os2_origin.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_gemm_os2_origin.cpp.i
-.PHONY : src/cpu/cpu_gemm_os2_origin.cpp.i
+#=============================================================================
+# Target rules for targets named bench_gemm_backend
 
-src/cpu/cpu_gemm_os2_origin.s: src/cpu/cpu_gemm_os2_origin.cpp.s
-.PHONY : src/cpu/cpu_gemm_os2_origin.s
+# Build rule for target.
+bench_gemm_backend: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_gemm_backend
+.PHONY : bench_gemm_backend
 
-# target to generate assembly for a file
-src/cpu/cpu_gemm_os2_origin.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_gemm_os2_origin.cpp.s
-.PHONY : src/cpu/cpu_gemm_os2_origin.cpp.s
+# fast build rule for target.
+bench_gemm_backend/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/bench_gemm_backend.dir/build.make tests/CMakeFiles/bench_gemm_backend.dir/build
+.PHONY : bench_gemm_backend/fast
 
-src/cpu/cpu_inverse_scaling.o: src/cpu/cpu_inverse_scaling.cpp.o
-.PHONY : src/cpu/cpu_inverse_scaling.o
+#=============================================================================
+# Target rules for targets named bench_scaling
 
-# target to build an object file
-src/cpu/cpu_inverse_scaling.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_inverse_scaling.cpp.o
-.PHONY : src/cpu/cpu_inverse_scaling.cpp.o
+# Build rule for target.
+bench_scaling: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_scaling
+.PHONY : bench_scaling
 
-src/cpu/cpu_inverse_scaling.i: src/cpu/cpu_inverse_scaling.cpp.i
-.PHONY : src/cpu/cpu_inverse_scaling.i
+# fast build rule for target.
+bench_scaling/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/bench_scaling.dir/build.make tests/CMakeFiles/bench_scaling.dir/build
+.PHONY : bench_scaling/fast
 
-# target to preprocess a source file
-src/cpu/cpu_inverse_scaling.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_inverse_scaling.cpp.i
-.PHONY : src/cpu/cpu_inverse_scaling.cpp.i
+#=============================================================================
+# Target rules for targets named bench_ozaki_sme_optimal
 
-src/cpu/cpu_inverse_scaling.s: src/cpu/cpu_inverse_scaling.cpp.s
-.PHONY : src/cpu/cpu_inverse_scaling.s
+# Build rule for target.
+bench_ozaki_sme_optimal: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_ozaki_sme_optimal
+.PHONY : bench_ozaki_sme_optimal
 
-# target to generate assembly for a file
-src/cpu/cpu_inverse_scaling.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_inverse_scaling.cpp.s
-.PHONY : src/cpu/cpu_inverse_scaling.cpp.s
+# fast build rule for target.
+bench_ozaki_sme_optimal/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/bench_ozaki_sme_optimal.dir/build.make tests/CMakeFiles/bench_ozaki_sme_optimal.dir/build
+.PHONY : bench_ozaki_sme_optimal/fast
 
-src/cpu/cpu_scaling_accu.o: src/cpu/cpu_scaling_accu.cpp.o
-.PHONY : src/cpu/cpu_scaling_accu.o
+#=============================================================================
+# Target rules for targets named bench_paper_main
 
-# target to build an object file
-src/cpu/cpu_scaling_accu.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_accu.cpp.o
-.PHONY : src/cpu/cpu_scaling_accu.cpp.o
+# Build rule for target.
+bench_paper_main: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_paper_main
+.PHONY : bench_paper_main
 
-src/cpu/cpu_scaling_accu.i: src/cpu/cpu_scaling_accu.cpp.i
-.PHONY : src/cpu/cpu_scaling_accu.i
+# fast build rule for target.
+bench_paper_main/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/bench_paper_main.dir/build.make tests/CMakeFiles/bench_paper_main.dir/build
+.PHONY : bench_paper_main/fast
 
-# target to preprocess a source file
-src/cpu/cpu_scaling_accu.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_accu.cpp.i
-.PHONY : src/cpu/cpu_scaling_accu.cpp.i
+#=============================================================================
+# Target rules for targets named bench_vs_cblas
 
-src/cpu/cpu_scaling_accu.s: src/cpu/cpu_scaling_accu.cpp.s
-.PHONY : src/cpu/cpu_scaling_accu.s
+# Build rule for target.
+bench_vs_cblas: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_vs_cblas
+.PHONY : bench_vs_cblas
 
-# target to generate assembly for a file
-src/cpu/cpu_scaling_accu.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_accu.cpp.s
-.PHONY : src/cpu/cpu_scaling_accu.cpp.s
+# fast build rule for target.
+bench_vs_cblas/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/bench_vs_cblas.dir/build.make tests/CMakeFiles/bench_vs_cblas.dir/build
+.PHONY : bench_vs_cblas/fast
 
-src/cpu/cpu_scaling_fast.o: src/cpu/cpu_scaling_fast.cpp.o
-.PHONY : src/cpu/cpu_scaling_fast.o
+#=============================================================================
+# Target rules for targets named bench_sme_ablation
 
-# target to build an object file
-src/cpu/cpu_scaling_fast.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_fast.cpp.o
-.PHONY : src/cpu/cpu_scaling_fast.cpp.o
+# Build rule for target.
+bench_sme_ablation: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_sme_ablation
+.PHONY : bench_sme_ablation
 
-src/cpu/cpu_scaling_fast.i: src/cpu/cpu_scaling_fast.cpp.i
-.PHONY : src/cpu/cpu_scaling_fast.i
+# fast build rule for target.
+bench_sme_ablation/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/bench_sme_ablation.dir/build.make tests/CMakeFiles/bench_sme_ablation.dir/build
+.PHONY : bench_sme_ablation/fast
 
-# target to preprocess a source file
-src/cpu/cpu_scaling_fast.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_fast.cpp.i
-.PHONY : src/cpu/cpu_scaling_fast.cpp.i
+#=============================================================================
+# Target rules for targets named bench_profile_ozaki_pipeline
 
-src/cpu/cpu_scaling_fast.s: src/cpu/cpu_scaling_fast.cpp.s
-.PHONY : src/cpu/cpu_scaling_fast.s
+# Build rule for target.
+bench_profile_ozaki_pipeline: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_profile_ozaki_pipeline
+.PHONY : bench_profile_ozaki_pipeline
 
-# target to generate assembly for a file
-src/cpu/cpu_scaling_fast.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/oz2_cpu.dir/build.make CMakeFiles/oz2_cpu.dir/src/cpu/cpu_scaling_fast.cpp.s
-.PHONY : src/cpu/cpu_scaling_fast.cpp.s
-
-tests/test_correctness.o: tests/test_correctness.cpp.o
-.PHONY : tests/test_correctness.o
-
-# target to build an object file
-tests/test_correctness.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_correctness.dir/build.make CMakeFiles/test_correctness.dir/tests/test_correctness.cpp.o
-.PHONY : tests/test_correctness.cpp.o
-
-tests/test_correctness.i: tests/test_correctness.cpp.i
-.PHONY : tests/test_correctness.i
-
-# target to preprocess a source file
-tests/test_correctness.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_correctness.dir/build.make CMakeFiles/test_correctness.dir/tests/test_correctness.cpp.i
-.PHONY : tests/test_correctness.cpp.i
-
-tests/test_correctness.s: tests/test_correctness.cpp.s
-.PHONY : tests/test_correctness.s
-
-# target to generate assembly for a file
-tests/test_correctness.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_correctness.dir/build.make CMakeFiles/test_correctness.dir/tests/test_correctness.cpp.s
-.PHONY : tests/test_correctness.cpp.s
+# fast build rule for target.
+bench_profile_ozaki_pipeline/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/bench_profile_ozaki_pipeline.dir/build.make tests/CMakeFiles/bench_profile_ozaki_pipeline.dir/build
+.PHONY : bench_profile_ozaki_pipeline/fast
 
 # Help Target
 help:
@@ -328,30 +306,20 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... test"
-	@echo "... oz2_cpu"
-	@echo "... test_correctness"
-	@echo "... src/cpu/cpu_conv32i_2_8i.o"
-	@echo "... src/cpu/cpu_conv32i_2_8i.i"
-	@echo "... src/cpu/cpu_conv32i_2_8i.s"
-	@echo "... src/cpu/cpu_dgemm_baseline.o"
-	@echo "... src/cpu/cpu_dgemm_baseline.i"
-	@echo "... src/cpu/cpu_dgemm_baseline.s"
-	@echo "... src/cpu/cpu_gemm_os2_origin.o"
-	@echo "... src/cpu/cpu_gemm_os2_origin.i"
-	@echo "... src/cpu/cpu_gemm_os2_origin.s"
-	@echo "... src/cpu/cpu_inverse_scaling.o"
-	@echo "... src/cpu/cpu_inverse_scaling.i"
-	@echo "... src/cpu/cpu_inverse_scaling.s"
-	@echo "... src/cpu/cpu_scaling_accu.o"
-	@echo "... src/cpu/cpu_scaling_accu.i"
-	@echo "... src/cpu/cpu_scaling_accu.s"
-	@echo "... src/cpu/cpu_scaling_fast.o"
-	@echo "... src/cpu/cpu_scaling_fast.i"
-	@echo "... src/cpu/cpu_scaling_fast.s"
-	@echo "... tests/test_correctness.o"
-	@echo "... tests/test_correctness.i"
-	@echo "... tests/test_correctness.s"
+	@echo "... bench_gemm_backend"
+	@echo "... bench_ozaki_sme_optimal"
+	@echo "... bench_paper_main"
+	@echo "... bench_profile_ozaki_pipeline"
+	@echo "... bench_scaling"
+	@echo "... bench_sme_ablation"
+	@echo "... bench_vs_cblas"
+	@echo "... ozaki_cpu"
+	@echo "... test_gemm_os2"
+	@echo "... test_inverse_scaling"
+	@echo "... test_mod_arithmetic"
+	@echo "... test_pipeline"
+	@echo "... test_scaling"
+	@echo "... test_sme_kernel_ver"
 .PHONY : help
 
 
